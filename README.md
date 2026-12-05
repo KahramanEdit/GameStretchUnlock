@@ -39,6 +39,8 @@ This module ignores the selected ratio and **stretches the content to fill the e
 |--------|-----|---------|--------|
 | RedMagic 11 Pro (NX809J) | REDMAGICOS 11.0.19_EA | 16 | ✅ Fully working |
 
+**Other devices:** Video evidence shows it also works on RedMagic Astra.
+
 Tested games:
 - ✅ **Venom Survive** — Unity, landscape
 - ✅ **PUBG Mobile** — Unreal, landscape
