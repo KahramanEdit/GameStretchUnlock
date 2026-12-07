@@ -165,7 +165,6 @@ MIT — see [LICENSE](LICENSE)
 ## 🙏 Credits
 
 - [LSPosed](https://github.com/LSPosed/LSPosed) team
-- RedMagic / Nubia community
 
 ---
 
