@@ -109,12 +109,12 @@ su -c "settings delete global gamestretch_packages"
 su -c "logcat -d | grep GameStretchUnlock | tail -20"
 ```
 
-Expected: `Letterbox.applySurfaceChanges -> no-op`
+Expected: a short "active" line from the module.
 
 ### Image shifted / over-zoomed
 
 - A temporary frame may have been captured. Try the latest version.
-- Check logs for `ATLA aspect=...` lines (skipped frames).
+- Check the module's log lines for skipped frames.
 
 ### Side arrows still visible
 
@@ -139,17 +139,17 @@ system_server hooks remain in memory. A **REBOOT** is required after toggling of
 ## 🏗️ How it works (brief)
 
 ```
-Game Space (Free Screen enabled)
+Game Space (Free Screen enabled) → game list
     ↓
-system_server (WMS)
-    ├─ Letterbox.applySurfaceChanges → no-op       (hide black bars)
-    ├─ WindowStateAnimator.prepareSurfaceLocked → after-hook
-    │   ├─ ActivityRecord layer → setMatrix(S, 0, 0, SY)
-    │   └─ Task container → setWindowCrop(fullscreen)
+system_server (window manager)
+    ├─ black-bar / letterbox stage is neutralised
+    ├─ the game surface is scaled to fill the screen
     └─ 1s polling (catches late frame changes)
     ↓
-SurfaceFlinger → stretched fullscreen image
+stretched fullscreen image
 ```
+
+Source code is not published; prebuilt APKs are attached to the Releases page.
 
 **LSPosed scope:** Only `android` + `cn.nubia.gameassist`.
 **No hooks into the game process** → anti-cheat safe.
